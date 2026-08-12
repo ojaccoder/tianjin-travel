@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>天津 · 两日暴走指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brick: #B83A2E;
+  --brick-dark: #8F2C22;
+  --brick-light: #D4645A;
+  --cream: #F5EFE8;
+  --paper: #FAF7F2;
+  --ink: #1C1917;
+  --ink-soft: #44403C;
+  --ink-mute: #78716C;
+  --river: #2D5A72;
+  --gold: #C9A961;
+  --line: #D6D3D1;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--paper);
+  min-height: 100vh;
+  position: relative;
+  box-shadow: 0 0 60px rgba(0,0,0,0.08);
+}
+
+/* ===== COVER ===== */
+.cover {
+  position: relative;
+  height: 88vh;
+  min-height: 600px;
+  color: var(--cream);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.cover-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(28,25,23,0.85) 0%, rgba(45,42,40,0.6) 40%, rgba(92,46,36,0.5) 75%, rgba(143,44,34,0.7) 100%);
+  z-index: 1;
+}
+.cover::after {
+  content: 'TIANJIN';
+  position: absolute;
+  bottom: 12%;
+  left: -5%;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 180px;
+  letter-spacing: -4px;
+  color: rgba(245,239,232,0.04);
+  line-height: 0.85;
+  z-index: 1;
+  pointer-events: none;
+}
+.cover-top, .cover-meta { position: relative; z-index: 2; }
+.cover-tag {
+  display: inline-block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  border: 1px solid rgba(201,169,97,0.4);
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: var(--space-lg);
+}
+.cover-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 900;
+  font-size: clamp(42px, 12vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+.cover-title .accent { color: var(--gold); font-style: italic; font-weight: 700; }
+.cover-sub {
+  font-size: 14px;
+  color: rgba(245,239,232,0.75);
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin-top: var(--space-md);
+}
+.cover-arrival {
+  margin-top: var(--space-md);
+  font-size: 12px;
+  color: rgba(245,239,232,0.6);
+  background: rgba(255,255,255,0.08);
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.cover-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(245,239,232,0.15);
+}
+.meta-item { text-align: left; }
+.meta-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--gold); line-height: 1; }
+.meta-label { font-size: 11px; color: rgba(245,239,232,0.5); letter-spacing: 1px; margin-top: 4px; text-transform: uppercase; }
+.cover-scroll {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(245,239,232,0.5);
+  font-size: 10px;
+  letter-spacing: 2px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+.scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, rgba(245,239,232,0.5), transparent); }
+
+/* ===== DAY TABS ===== */
+.day-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: var(--space-md) var(--space-lg) 0;
+  border-bottom: 1px solid var(--line);
+}
+.day-tabs-inner { display: flex; gap: var(--space-lg); }
+.day-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: var(--space-md) 0;
+  cursor: pointer;
+  position: relative;
+  text-align: left;
+  transition: opacity 0.2s;
+  font-family: inherit;
+}
+.day-tab:active { opacity: 0.6; }
+.day-tab-day { font-family: 'Bebas Neue', sans-serif; font-size: 12px; letter-spacing: 2px; color: var(--ink-mute); }
+.day-tab-title { font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 17px; color: var(--ink); margin-top: 2px; }
+.day-tab-count { font-size: 11px; color: var(--ink-mute); margin-top: 2px; }
+.day-tab.active .day-tab-day { color: var(--brick); }
+.day-tab.active .day-tab-title { color: var(--brick); }
+.day-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--brick);
+  border-radius: 3px 3px 0 0;
+}
+
+/* ===== TIMELINE ===== */
+.day-content { display: none; padding: var(--space-lg) 0 var(--space-2xl); }
+.day-content.active { display: block; }
+.timeline { position: relative; padding: 0 var(--space-lg); }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 62px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+
+/* ===== STOP CARD ===== */
+.stop { position: relative; padding-left: 90px; margin-bottom: var(--space-lg); }
+.stop:last-child { margin-bottom: 0; }
+.stop-time { position: absolute; left: 0; top: 0; width: 50px; text-align: right; }
+.time-main { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--ink); line-height: 1; letter-spacing: 0.5px; }
+.time-sub { font-size: 10px; color: var(--ink-mute); margin-top: 2px; letter-spacing: 0.5px; }
+.stop-dot {
+  position: absolute;
+  left: 56px;
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  z-index: 2;
+}
+.stop.highlight .stop-dot { background: var(--brick); border-color: var(--brick); box-shadow: 0 0 0 4px rgba(184,58,46,0.12); }
+.stop.meal .stop-dot { background: var(--gold); border-color: var(--gold); }
+.stop.transit .stop-dot { background: var(--river); border-color: var(--river); }
+
+.stop-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.stop-card:active { transform: scale(0.98); }
+
+.card-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  background: var(--cream);
+}
+.card-img-loading {
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(90deg, var(--cream) 25%, #ebe6de 50%, var(--cream) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.stop-card-header { padding: var(--space-md) var(--space-md) var(--space-sm); }
+.stop-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-bottom: var(--space-sm);
+}
+.tag-sight { background: rgba(45,90,114,0.1); color: var(--river); }
+.tag-photo { background: rgba(184,58,46,0.1); color: var(--brick); }
+.tag-food { background: rgba(201,169,97,0.15); color: #8B6914; }
+.tag-walk { background: rgba(107,114,128,0.1); color: #4B5563; }
+.tag-night { background: rgba(88,28,135,0.1); color: #581C87; }
+.tag-shop { background: rgba(22,101,52,0.1); color: #166534; }
+.tag-transit { background: rgba(45,90,114,0.1); color: var(--river); }
+
+.stop-name {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.star { color: var(--gold); font-size: 14px; }
+.stop-duration { font-size: 12px; color: var(--ink-mute); margin-top: 4px; }
+
+.stop-card-body {
+  padding: 0 var(--space-md) var(--space-md);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.stop-card.open .stop-card-body { max-height: 800px; }
+
+.stop-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.7; margin-bottom: var(--space-md); }
+
+.tips-box {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.tips-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--brick); margin-bottom: 6px; }
+.tips-text { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+
+.info-row { display: flex; align-items: center; gap: var(--space-sm); font-size: 12px; color: var(--ink-mute); margin-bottom: 4px; }
+.info-icon { width: 14px; text-align: center; flex-shrink: 0; }
+
+.stop-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-md); }
+.btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.btn-nav { background: var(--ink); color: white; }
+.btn-nav:active { background: var(--ink-soft); }
+.btn-tip { background: var(--cream); color: var(--ink); }
+.btn-tip:active { background: var(--line); }
+
+.expand-hint {
+  font-size: 11px;
+  color: var(--ink-mute);
+  padding: 0 var(--space-md) var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stop-card.open .expand-hint-text::after { content: '收起'; }
+.stop-card:not(.open) .expand-hint-text::after { content: '展开详情'; }
+.expand-arrow { transition: transform 0.3s; display: inline-block; }
+.stop-card.open .expand-arrow { transform: rotate(180deg); }
+
+/* ===== SECTION DIVIDER ===== */
+.section-divider { padding: var(--space-2xl) var(--space-lg) var(--space-lg); text-align: center; }
+.divider-label { font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 4px; color: var(--ink-mute); margin-bottom: var(--space-sm); }
+.divider-title { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 28px; color: var(--ink); }
+.divider-title .red { color: var(--brick); }
+
+/* ===== FOOD GRID ===== */
+.food-section { padding: 0 var(--space-lg) var(--space-xl); }
+.food-hero {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: var(--space-lg);
+}
+.food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.food-card { background: white; border-radius: 12px; padding: var(--space-md); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.food-emoji { font-size: 28px; margin-bottom: var(--space-sm); }
+.food-name { font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.food-desc { font-size: 12px; color: var(--ink-mute); line-height: 1.5; }
+.food-price { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: var(--brick); margin-top: var(--space-sm); }
+
+/* ===== TIPS SECTION ===== */
+.tips-section {
+  background: var(--ink);
+  color: var(--cream);
+  padding: var(--space-2xl) var(--space-lg);
+}
+.tips-section-title { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 24px; margin-bottom: var(--space-lg); }
+.tips-section-title .gold { color: var(--gold); }
+.tip-item { padding: var(--space-md) 0; border-bottom: 1px solid rgba(245,239,232,0.1); }
+.tip-item:last-child { border-bottom: none; }
+.tip-q { font-size: 14px; font-weight: 600; margin-bottom: 6px; display: flex; gap: 8px; }
+.tip-q::before { content: 'Q'; font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 16px; }
+.tip-a { font-size: 13px; color: rgba(245,239,232,0.7); padding-left: 22px; line-height: 1.7; }
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: rgba(250,247,242,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line);
+  display: flex;
+  padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  z-index: 200;
+}
+.nav-item {
+  flex: 1;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px;
+  cursor: pointer;
+  color: var(--ink-mute);
+  font-family: inherit;
+  font-size: 10px;
+  transition: color 0.2s;
+}
+.nav-item.active { color: var(--brick); }
+.nav-item:active { opacity: 0.6; }
+.nav-icon { font-size: 20px; line-height: 1; }
+.nav-spacer { height: 70px; }
+
+/* Quick jump */
+.quick-jump {
+  position: fixed;
+  right: 12px;
+  bottom: 85px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 0.3s;
+}
+.quick-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--brick);
+  color: white;
+  border: none;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  box-shadow: 0 4px 12px rgba(184,58,46,0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.quick-btn:active { transform: scale(0.9); }
+
+.photo-strip {
+  display: flex;
+  gap: 6px;
+  padding: 0 0 var(--space-sm);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.photo-strip::-webkit-scrollbar { display: none; }
+.photo-tag {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--cream);
+  border-radius: 20px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.photo-tag.important { background: var(--brick); color: white; }
+
+/* Transit special card */
+.stop.transit .stop-card { background: var(--cream); border: 1px dashed var(--line); box-shadow: none; }
+.stop.transit .stop-card-header { padding: var(--space-sm) var(--space-md); }
+.transit-line { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+.transit-line strong { color: var(--river); }
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="cover-bg">
+      <img src="" data-cover alt="天津夜景">
+    </div>
+    <div class="cover-overlay"></div>
+    <div class="cover-top">
+      <span class="cover-tag">CITY WALK · 2026</span>
+      <h1 class="cover-title">天津<br><span class="accent">两日</span>暴走</h1>
+      <p class="cover-sub">洋楼 · 海河 · 日落 · 夜景 · 20个打卡点</p>
+      <div class="cover-arrival">12:00 抵达北辰站 · 地铁5号线进城</div>
+    </div>
+    <div class="cover-meta">
+      <div class="meta-item"><div class="meta-num">02</div><div class="meta-label">Days</div></div>
+      <div class="meta-item"><div class="meta-num">20+</div><div class="meta-label">Spots</div></div>
+      <div class="meta-item"><div class="meta-num">∞</div><div class="meta-label">Photos</div></div>
+    </div>
+    <div class="cover-scroll"><span>SCROLL</span><div class="scroll-line"></div></div>
+  </section>
+
+  <!-- DAY TABS -->
+  <nav class="day-tabs">
+    <div class="day-tabs-inner">
+      <button class="day-tab active" data-day="1">
+        <div class="day-tab-day">DAY 01</div>
+        <div class="day-tab-title">五大道 · 日落天台</div>
+        <div class="day-tab-count">11站</div>
+      </button>
+      <button class="day-tab" data-day="2">
+        <div class="day-tab-day">DAY 02</div>
+        <div class="day-tab-title">海河桥 · 摩天轮</div>
+        <div class="day-tab-count">9站</div>
+      </button>
+    </div>
+  </nav>
+
+  <!-- DAY 1 -->
+  <section class="day-content active" id="day1">
+    <div class="timeline">
+
+      <div class="stop transit">
+        <div class="stop-time"><div class="time-main">12:00</div><div class="time-sub">到达</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-transit">抵达 · 交通</span>
+            <div class="stop-name">北辰站</div>
+            <div class="stop-duration">地铁5号线 → 下瓦房站，约35分钟</div>
+          </div>
+          <div class="stop-card-body" style="max-height:300px;">
+            <p class="stop-desc transit-line">12:00到达<strong>北辰站</strong>，出站后乘坐<strong>地铁5号线</strong>（双林方向）到<strong>下瓦房站</strong>或<strong>直沽站</strong>下车，约35分钟。出站步行10分钟到五大道片区。如果赶时间可以打车，约25分钟、40元左右。</p>
+            <div class="tips-box">
+              <div class="tips-title">行李建议</div>
+              <div class="tips-text">如果酒店在小白楼/五大道附近，可以先去酒店放行李再出发。地铁站有自助寄存柜。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop meal">
+        <div class="stop-time"><div class="time-main">12:50</div><div class="time-sub">50min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/tianjin-mahua-fried-dough-twist-famous-coated-honey-being-displayed-shop-china-94950398.jpg">
+          <img class="card-img" loading="lazy" alt="天津津菜">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-food">午饭 · 津菜</span>
+            <div class="stop-name">五大道附近津菜馆</div>
+            <div class="stop-duration">八珍豆腐必点 · 约50min</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">到了先吃饭，五大道附近津菜馆很多。推荐八珍豆腐、罾蹦鲤鱼、老爆三，量大实在。</p>
+            <div class="tips-box">
+              <div class="tips-title">推荐餐厅</div>
+              <div class="tips-text">桂园餐厅、登瀛楼、红旗饭庄都在附近，人均60-80。避开12:30高峰。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop highlight">
+        <div class="stop-time"><div class="time-main">13:40</div><div class="time-sub">40min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/chinahouse-tianjin-porcelain-house-ceramic-china-tiles-mosaic-mosaico-vases-bowls-plates-collage-kitsch-architecture-museum-167944166.jpg">
+          <img class="card-img" loading="lazy" alt="瓷房子">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-sight">地标 · 建筑</span>
+            <div class="stop-name">瓷房子 <span class="star">★</span></div>
+            <div class="stop-duration">赤峰道72号 · 约40min</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">7亿多片古瓷片贴出来的魔幻建筑，整栋楼连围墙都是瓷瓶堆的。近看瓷片细节超震撼，门口的"瓷龙"必合影。</p>
+            <div class="photo-strip">
+              <span class="photo-tag important">马路对面仰拍全景</span>
+              <span class="photo-tag">瓷龙合影</span>
+              <span class="photo-tag">瓷片微距</span>
+            </div>
+            <div class="tips-box">
+              <div class="tips-title">实用信息</div>
+              <div class="tips-text">门票50元，提前网上买便宜。别只在外面拍，内部瓷片细节和老家具展览也值得看。</div>
+            </div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('瓷房子 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time"><div class="time-main">14:20</div><div class="time-sub">20min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/st-joseph-cathedral-xikai-church-roman-catholic-church-tianjin-china-189472050.jpg">
+          <img class="card-img" loading="lazy" alt="西开教堂">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-sight">教堂 · 拍照</span>
+            <div class="stop-name">西开教堂</div>
+            <div class="stop-duration">从瓷房子步行5分钟 · 约20min</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">复古彩色门窗很出片。如果内部不让进，外面的红砖立面和法式穹顶本身也够拍。</p>
+            <div class="photo-strip">
+              <span class="photo-tag important">红砖立面</span>
+              <span class="photo-tag">法式穹顶</span>
+              <span class="photo-tag">彩色玻璃窗</span>
+            </div>
+            <div class="info-row"><span class="info-icon">📍</span> 西宁道11号，滨江道步行街尽头</div>
+            <div class="info-row"><span class="info-icon">🕐</span> 开放时间 8:30-16:00，免费</div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('西开教堂 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop highlight">
+        <div class="stop-time"><div class="time-main">14:40</div><div class="time-sub">90min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/tianjin-minyuan-stadium-founded-famous-international-cultural-tourist-attractions-55874822.jpg">
+          <img class="card-img" loading="lazy" alt="五大道民园广场">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-photo">核心出片 · Citywalk</span>
+            <div class="stop-name">五大道片区 <span class="star">★</span></div>
+            <div class="stop-duration">民园广场 + 洋楼街巷 · 约1h30</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">万国建筑博物馆，骑行慢慢逛最舒服。罗马柱廊、大草坪、网红小店、涂鸦墙，李现鹿晗同款机位都在这片。</p>
+            <div class="tips-box">
+              <div class="tips-title">民园广场（40min）</div>
+              <div class="tips-text">罗马风弧形回廊 + 绿色草坪，像置身古罗马竞技场。躺在草地上拍很松弛，沿环形跑道走走很出片。</div>
+            </div>
+            <div class="tips-box">
+              <div class="tips-title">洋楼街巷（50min）</div>
+              <div class="tips-text">租自行车骑行（20元/小时），重庆道、常德道、大理道一路逛。庆王府（24元门票）可进去看，疙瘩楼（小瓷房子）外墙青花釉瓷也很出片。</div>
+            </div>
+            <div class="photo-strip">
+              <span class="photo-tag important">民园回廊草坪</span>
+              <span class="photo-tag">庆王府门口</span>
+              <span class="photo-tag">疙瘩楼瓷片墙</span>
+              <span class="photo-tag">重庆道梧桐</span>
+              <span class="photo-tag">邮局咖啡街角</span>
+            </div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('民园广场 天津')">导航民园</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time"><div class="time-main">16:10</div><div class="time-sub">50min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/central-street-wudadao-area-tianjin-china-433613283.jpg">
+          <img class="card-img" loading="lazy" alt="小白楼泰安道">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-walk">Citywalk · 英伦风</span>
+            <div class="stop-name">小白楼 → 泰安道</div>
+            <div class="stop-duration">音乐厅 + 五大院 · 约50min</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">小白楼音乐厅侧面楼梯坐下去俯拍，欧式建筑拍出来很干净。泰安道/五大院整片英伦风建筑区，丽思卡尔顿也在这。</p>
+            <div class="photo-strip">
+              <span class="photo-tag important">小白楼侧面楼梯俯拍</span>
+              <span class="photo-tag">泰安道红砖建筑群</span>
+              <span class="photo-tag">丽思卡尔顿街角</span>
+              <span class="photo-tag">安里甘教堂</span>
+            </div>
+            <div class="tips-box">
+              <div class="tips-title">博主私藏机位</div>
+              <div class="tips-text">泰安道值得多留时间慢慢逛，建议倒序逛：先五大院 → 丽思卡尔顿 → 开滦矿务局大楼 → 小白楼。下午光线柔和。</div>
+            </div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('泰安道五大院 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop highlight">
+        <div class="stop-time"><div class="time-main">17:10</div><div class="time-sub">50min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/east-wall-street-liberation-north-road-tianjin-financial-near-haihe-river-modern-chinese-history-there-was-foreign-53894717.jpg">
+          <img class="card-img" loading="lazy" alt="解放北路">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-photo">日落 · 建筑</span>
+            <div class="stop-name">实光晓堂 → 解放北路 <span class="star">★</span></div>
+            <div class="stop-duration">教堂草坪 + 金融老街 · 约50min</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">实光晓堂要点饮品才能进，红砖教堂前的草坪拍照很出片。然后骑行沿解放北路走一圈，百年金融老街两侧全是民国银行旧址，像"天津版小欧洲"。</p>
+            <div class="tips-box">
+              <div class="tips-title">解放北路拍照Tips</div>
+              <div class="tips-text">利顺德大饭店的花瀑门洞、裕中饭店街角窗户反射解放桥，都是隐藏机位。坐在路边人行道拍，人车同框很有杂志感。</div>
+            </div>
+            <div class="photo-strip">
+              <span class="photo-tag important">实光晓堂教堂草坪</span>
+              <span class="photo-tag">利顺德花瀑门洞</span>
+              <span class="photo-tag">裕中饭店窗影</span>
+              <span class="photo-tag">解放北路骑楼</span>
+            </div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('解放北路 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop highlight">
+        <div class="stop-time"><div class="time-main">18:30</div><div class="time-sub">70min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/aerial-view-tianjin-skyline-orange-blue-sunset-sky-background-china-aerial-view-tianjin-skyline-orange-blue-264227378.jpg">
+          <img class="card-img" loading="lazy" alt="津湾云顶日落">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-night">Day1核心 · 日落夜景</span>
+            <div class="stop-name">津湾云顶 <span class="star">★</span></div>
+            <div class="stop-duration">65层天空之镜 · 70层室外观景台</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">天津版"涩谷Sky"，博主18图给了两张的地方。65层天空之镜、70层室外观景台，整片海河天际线，日落+夜景双重暴击。</p>
+            <div class="tips-box">
+              <div class="tips-title">重要时间提醒</div>
+              <div class="tips-text">营业时间到20:00，<strong>19:30停止入场</strong>。8月日落约19:00，18:30上去正好等日落，看完日落再看夜景亮灯。建议提前购票。</div>
+            </div>
+            <div class="tips-box">
+              <div class="tips-title">出片Tips</div>
+              <div class="tips-text">顶楼风大，带件薄外套。穿浅色系衣服拍夜景更出片。天空之镜需要脱鞋，建议穿容易脱的鞋。</div>
+            </div>
+            <div class="info-row"><span class="info-icon">🎫</span> 门票约80-120元，建议提前购票</div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('津湾云顶 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time"><div class="time-main">20:00</div><div class="time-sub">60min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/brilliant-jiefang-bridge-opening-night-16481813.jpg">
+          <img class="card-img" loading="lazy" alt="解放桥夜景">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-night">夜景 · 电影感</span>
+            <div class="stop-name">解放桥 + 世纪钟</div>
+            <div class="stop-duration">钢铁桁架亮灯 · 约1h</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">从天顶下来直接走到解放桥，钢铁桁架亮灯后很有电影感。</p>
+            <div class="photo-strip">
+              <span class="photo-tag important">桥下仰拍</span>
+              <span class="photo-tag">世纪钟同框</span>
+              <span class="photo-tag">津湾广场C口机位</span>
+            </div>
+            <div class="tips-box">
+              <div class="tips-title">机位Tips</div>
+              <div class="tips-text">桥下仰拍比桥上更干净。地铁3号线津湾广场站C口出来，是解放桥和世纪钟同框的好机位，不用挤。</div>
+            </div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('解放桥 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop meal">
+        <div class="stop-time"><div class="time-main">21:30</div><div class="time-sub">—</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-food">夜宵 · 小酒</span>
+            <div class="stop-name">回酒店 / 小白楼酒吧续摊</div>
+            <div class="stop-duration">拍照有氛围的bars</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">住小白楼/五大道附近的话，周边有不少氛围bar。走了一天，喝一杯收尾。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="day-content" id="day2">
+    <div class="timeline">
+
+      <div class="stop highlight">
+        <div class="stop-time"><div class="time-main">9:30</div><div class="time-sub">60min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/panorama-french-style-bei-bridge-tianjin-china-383360525.jpg">
+          <img class="card-img" loading="lazy" alt="北安桥">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-photo">法系 · 网红桥</span>
+            <div class="stop-name">北安桥 → 金汤桥 <span class="star">★</span></div>
+            <div class="stop-duration">塞纳河畔风 · 约1h</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">北安桥有塞纳河畔风的长椅 + 鎏金雕塑，小红书上特别火的机位，拍照很有法系感。金汤桥红色欧式建筑配铁桥，中西碰撞感很强。</p>
+            <div class="photo-strip">
+              <span class="photo-tag important">北安桥长椅鎏金雕塑</span>
+              <span class="photo-tag">金汤桥红桥铁桥</span>
+              <span class="photo-tag">桥头狮子雕像</span>
+            </div>
+            <div class="tips-box">
+              <div class="tips-title">惊喜彩蛋</div>
+              <div class="tips-text">在北安桥可能偶遇天津大爷跳水，碰上了就赚了，非常有天津特色。</div>
+            </div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('北安桥 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time"><div class="time-main">10:30</div><div class="time-sub">90min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/asia-china-tianjin-italian-style-street-comprehensive-tourism-business-leisure-entertainment-culture-as-one-81127917.jpg">
+          <img class="card-img" loading="lazy" alt="意式风情区">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-sight">欧风 · 文艺</span>
+            <div class="stop-name">狮子林桥 → 意式风情区</div>
+            <div class="stop-duration">铜狮子 + 红顶洋楼 + 钟书阁</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">狮子林桥跟铜狮子击掌打卡。意式风情区红顶建筑拍欧风大片，钟书阁的旋转楼梯仰拍很出片，逛累了坐下来喝杯咖啡。</p>
+            <div class="tips-box">
+              <div class="tips-title">钟书阁Tips</div>
+              <div class="tips-text">藏在洋楼里的"书海魔法"，旋转楼梯一定要仰拍。夏季9:30-22:00，免费进入，拍照注意不要影响看书的人。</div>
+            </div>
+            <div class="photo-strip">
+              <span class="photo-tag important">钟书阁旋转楼梯仰拍</span>
+              <span class="photo-tag">马可波罗广场</span>
+              <span class="photo-tag">红顶建筑群</span>
+              <span class="photo-tag">狮子林桥铜狮子</span>
+            </div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('意式风情区 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop meal">
+        <div class="stop-time"><div class="time-main">12:00</div><div class="time-sub">90min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/profile-view-dante-alighieri-memorial-statue-italian-style-town-tianjin-red-brick-european-buildings-behind-458987367.jpg">
+          <img class="card-img" loading="lazy" alt="意风区午饭逛街">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-food">午饭 + 淘货</span>
+            <div class="stop-name">意风区正餐 + Fun chilli + blue bean</div>
+            <div class="stop-duration">吃饭 + 伴手礼 + 古着</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">意风区附近吃正餐，然后去Fun chilli香料店买伴手礼、blue bean vintage淘古着，博主特别标注了这两个点。</p>
+            <div class="tips-box">
+              <div class="tips-title">推荐</div>
+              <div class="tips-text">Fun chilli香料店：各种进口香料、调味料，包装好看适合当伴手礼。blue bean vintage：天津口碑古着店，仔细淘能挖到好货。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time"><div class="time-main">14:00</div><div class="time-sub">60min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/tianjin-dagu-bridge-haihe-river-55874868.jpg">
+          <img class="card-img" loading="lazy" alt="大光明桥">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-photo">罗马雕塑 · 补拍</span>
+            <div class="stop-name">大光明桥 → 解放北路补拍</div>
+            <div class="stop-duration">约1h</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">大光明桥下罗马雕塑是小红书热门打卡点。如果Day 1走马观花了，这时候可以补拍一遍解放北路。</p>
+            <div class="tips-box">
+              <div class="tips-title">光线提醒</div>
+              <div class="tips-text">下午2-4点大光明桥注意背光，建议拍雕塑侧影或等云遮太阳时拍。</div>
+            </div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('大光明桥 天津')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop meal">
+        <div class="stop-time"><div class="time-main">15:30</div><div class="time-sub">60min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/chocolate-cake-chocolate-icing-chocolate-cake-opera-cake-french-dessert-popular-pastries-111877203.jpg">
+          <img class="card-img" loading="lazy" alt="起士林巧克力">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-food">下午茶 · 甜品</span>
+            <div class="stop-name">起士林 + 寿司郎</div>
+            <div class="stop-duration">巧克力 + 回转寿司</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">博主点名了这两个吃的：起士林的巧克力一切都非常好吃，寿司郎排队体感短、中奖概率高。</p>
+            <div class="tips-box">
+              <div class="tips-title">起士林</div>
+              <div class="tips-text">天津老牌西餐厅，巧克力点心、面包都值得买。推荐巧克力拿破仑、巧克力哈斗。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time"><div class="time-main">17:00</div><div class="time-sub">90min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/tianjin-night-view-cityscape-haihe-river-city-road-china-54873470.jpg">
+          <img class="card-img" loading="lazy" alt="海河沿河漫步">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-night">晚风 · 小酒摊</span>
+            <div class="stop-name">海河沿河漫步</div>
+            <div class="stop-duration">北安桥到金刚桥 · 移动鸡尾酒摊</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">从北安桥到金刚桥这一段沿河步道，傍晚有移动小酒摊出摊，鸡尾酒30-60一杯，抬眼就能看到天津之眼，吹着海河晚风坐着喝，氛围感很绝。</p>
+            <div class="photo-strip">
+              <span class="photo-tag important">天津之眼同框</span>
+              <span class="photo-tag">河景鸡尾酒</span>
+              <span class="photo-tag">蓝调时刻</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop highlight">
+        <div class="stop-time"><div class="time-main">19:00</div><div class="time-sub">90min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/historic-tourist-bus-front-old-building-tianjin-china-329764170.jpg">
+          <img class="card-img" loading="lazy" alt="双层观光巴士夜场">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-night">夜景巡礼 · 推荐</span>
+            <div class="stop-name">双层观光巴士夜场 <span class="star">★</span></div>
+            <div class="stop-duration">19:00场次 · 约1.5h</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">在"天津市旅游巴士"小程序上买票，推荐买19:00的夜场。沿途经过天津之眼、狮子林桥、北安桥、世纪钟等，相当于坐着把海河夜景巡了一遍。</p>
+            <div class="tips-box">
+              <div class="tips-title">购票Tips</div>
+              <div class="tips-text">小程序提前买票，选二层第一排位置最好。夜场比白天场更值，灯光全开。</div>
+            </div>
+            <div class="info-row"><span class="info-icon">🎫</span> 约20-30元/人</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop highlight">
+        <div class="stop-time"><div class="time-main">20:45</div><div class="time-sub">45min</div></div>
+        <div class="stop-dot"></div>
+        <div class="stop-card" onclick="toggleCard(this)" data-img="https://thumbs.dreamstime.com/b/night-scene-cityscape-tianjin-ferris-wheel-tianjin-eye-d-december-dark-blue-background-most-63421100.jpg">
+          <img class="card-img" loading="lazy" alt="天津之眼蓝调时刻">
+          <div class="stop-card-header">
+            <span class="stop-tag tag-night">Day2收尾 · 蓝调</span>
+            <div class="stop-name">天津之眼 <span class="star">★</span></div>
+            <div class="stop-duration">摩天轮倒影 · 夜场收尾</div>
+          </div>
+          <div class="expand-hint"><span class="expand-hint-text"></span><span class="expand-arrow">▾</span></div>
+          <div class="stop-card-body">
+            <p class="stop-desc">巴士会路过天津之眼，下车后去河边拍红色摩天轮亮灯倒映在海河上。蓝调时刻是最绝的，即使过了蓝调时刻，亮灯的摩天轮依然很出片。</p>
+            <div class="tips-box">
+              <div class="tips-title">机位Tips</div>
+              <div class="tips-text">拍照去没有栏杆的那一侧人少很多，不用跟商拍抢位置。金钢桥上是经典机位，也可以到海河对岸拍倒影。</div>
+            </div>
+            <div class="tips-box">
+              <div class="tips-title">时间Tips</div>
+              <div class="tips-text">想坐摩天轮要提前排队，夜场人多。如果只拍照，在金刚桥和海河对岸拍即可，不用买票。</div>
+            </div>
+            <div class="info-row"><span class="info-icon">🎫</span> 摩天轮门票70元/人</div>
+            <div class="stop-actions">
+              <button class="btn btn-nav" onclick="event.stopPropagation();openMap('天津之眼')">导航前往</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOD SECTION -->
+  <section class="section-divider">
+    <div class="divider-label">EAT & DRINK</div>
+    <h2 class="divider-title">天津<span class="red">必吃</span></h2>
+  </section>
+
+  <section class="food-section">
+    <img class="food-hero" loading="lazy" data-img="https://thumbs.dreamstime.com/b/chinese-street-food-jianbing-authentic-breakfast-crepe-174493368.jpg" alt="天津美食">
+    <div class="food-grid">
+      <div class="food-card">
+        <div class="food-emoji">🥞</div>
+        <div class="food-name">煎饼果子</div>
+        <div class="food-desc">绿豆面+薄脆，一定要加俩鸡蛋</div>
+        <div class="food-price">¥8-15</div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🍲</div>
+        <div class="food-name">锅巴菜</div>
+        <div class="food-desc">绿豆煎饼切条浇卤，早餐标配</div>
+        <div class="food-price">¥6-10</div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🥟</div>
+        <div class="food-name">狗不理包子</div>
+        <div class="food-desc">百年老字号，猪肉馅经典</div>
+        <div class="food-price">¥40-80</div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🍘</div>
+        <div class="food-name">耳朵眼炸糕</div>
+        <div class="food-desc">外酥里糯，豆沙馅，趁热吃</div>
+        <div class="food-price">¥3-5/个</div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🍜</div>
+        <div class="food-name">八珍豆腐</div>
+        <div class="food-desc">海鲜+豆腐，津菜代表，必点</div>
+        <div class="food-price">¥48-68</div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🥜</div>
+        <div class="food-name">十八街麻花</div>
+        <div class="food-desc">伴手礼首选，桂花味最经典</div>
+        <div class="food-price">¥20-50</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS SECTION -->
+  <section class="tips-section">
+    <h2 class="tips-section-title">出行<span class="gold">贴士</span></h2>
+    <div class="tip-item">
+      <div class="tip-q">北辰站怎么进城？</div>
+      <div class="tip-a">北辰站出站后乘坐地铁5号线（双林方向），到下瓦房站或直沽站下车，约35分钟。打车约25分钟、40元。建议直接坐地铁，不堵车。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-q">住哪里最方便？</div>
+      <div class="tip-a">首选小白楼/五大道附近，步行到多个景点，晚上也有bar。津湾广场附近也可以，看海河夜景方便。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-q">交通怎么安排？</div>
+      <div class="tip-a">景点之间距离不远，地铁+打车+骑行组合最方便。五大道区域建议租自行车骑行。解放北路到津湾广场步行即可。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-q">需要提前预约吗？</div>
+      <div class="tip-a">瓷房子、津湾云顶建议提前网上购票。观光巴士在"天津市旅游巴士"小程序买票。天津之眼夜场建议提前到，旺季排队久。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-q">穿什么拍照出片？</div>
+      <div class="tip-a">五大道/意风区欧风建筑适合浅色系、法式风格衣服。津湾云顶夜景穿浅色更出片。舒适的鞋最重要，两天步行量很大。</div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-q">有什么避坑提醒？</div>
+      <div class="tip-a">津湾云顶19:30停止入场，别卡点到。大光明桥下午背光。买麻花认准桂发祥。不要在景点门口打黑车，用滴滴。</div>
+    </div>
+  </section>
+
+  <div class="nav-spacer"></div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="itinerary"><span class="nav-icon">📍</span><span>行程</span></button>
+    <button class="nav-item" data-view="route"><span class="nav-icon">🗺️</span><span>路线</span></button>
+    <button class="nav-item" data-view="food"><span class="nav-icon">🍜</span><span>美食</span></button>
+    <button class="nav-item" data-view="tips"><span class="nav-icon">💡</span><span>贴士</span></button>
+  </nav>
+
+  <div class="quick-jump" id="quickJump">
+    <button class="quick-btn" onclick="scrollToTop()">TOP</button>
+  </div>
+
+</div>
+
+<script>
+// Cover image - real Tianjin Haihe night view
+document.querySelector('.cover-bg img').src = 'https://thumbs.dreamstime.com/b/tianjin-night-view-cityscape-haihe-river-city-road-china-54873470.jpg';
+
+// Lazy load card images with IntersectionObserver
+const imageObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const url = el.getAttribute('data-img');
+      const img = el.querySelector('img.card-img, img.food-hero');
+      if (img && url) {
+        img.classList.add('card-img-loading');
+        img.onload = () => {
+          img.classList.remove('card-img-loading');
+          img.classList.add('card-img');
+        };
+        img.onerror = () => {
+          img.classList.remove('card-img-loading');
+          img.style.background = '#f0f0f0';
+        };
+        img.src = url;
+      }
+      imageObserver.unobserve(el);
+    }
+  });
+}, { rootMargin: '200px' });
+
+document.querySelectorAll('[data-img]').forEach(el => {
+  imageObserver.observe(el);
+});
+
+// Tab switching
+document.querySelectorAll('.day-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const day = tab.dataset.day;
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.day-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('day' + day).classList.add('active');
+    window.scrollTo({ top: document.querySelector('.day-tabs').offsetTop, behavior: 'smooth' });
+  });
+});
+
+// Card expand
+function toggleCard(card) {
+  card.classList.toggle('open');
+}
+
+// Map navigation
+function openMap(name) {
+  const query = encodeURIComponent(name);
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) {
+    window.location.href = `maps://?q=${query}`;
+  } else {
+    window.open(`https://uri.amap.com/search?keyword=${query}`, '_blank');
+  }
+}
+
+// Bottom nav
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const view = item.dataset.view;
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    if (view === 'itinerary') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (view === 'food') {
+      document.querySelector('.food-section').scrollIntoView({ behavior: 'smooth' });
+    } else if (view === 'tips') {
+      document.querySelector('.tips-section').scrollIntoView({ behavior: 'smooth' });
+    } else if (view === 'route') {
+      document.getElementById('day1').classList.add('active');
+      document.getElementById('day2').classList.remove('active');
+      document.querySelectorAll('.day-tab')[0].classList.add('active');
+      document.querySelectorAll('.day-tab')[1].classList.remove('active');
+      window.scrollTo({ top: document.querySelector('.day-tabs').offsetTop, behavior: 'smooth' });
+    }
+  });
+});
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Open first highlight card by default
+setTimeout(() => {
+  const firstHighlight = document.querySelector('.stop.highlight .stop-card');
+  if (firstHighlight) firstHighlight.classList.add('open');
+}, 600);
+</script>
+
+</body>
+</html>
